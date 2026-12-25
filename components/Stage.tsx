@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Book, Locale } from "@/lib/types";
 import { dict, href } from "@/lib/i18n";
 import { register } from "@/lib/registry";
-import { view } from "@/lib/store";
 import { useAlong } from "@/lib/useAlong";
 import { AddButton } from "./AddButton";
 import { bookName, Thing } from "./Book";
@@ -13,7 +12,7 @@ import { Arrow } from "./icons";
 
 /**
  * The first screen. Swipe through the books and each one turns to face you and
- * brings its colour to the whole page. On the shelf it is simply the first row.
+ * brings its colour to the whole page.
  */
 export function Stage({ books, locale, label }: { books: Book[]; locale: Locale; label: string }) {
   register(books);
@@ -26,14 +25,9 @@ export function Stage({ books, locale, label }: { books: Book[]; locale: Locale;
   useEffect(() => {
     const el = row.current!;
     const stage = box.current!;
-    const bar = document.querySelector('meta[name="theme-color"]');
     let frame = 0;
     const look = () => {
       frame = 0;
-      if (view.read() === "shelf") {
-        bar?.setAttribute("content", "#ffffff");
-        return;
-      }
       const items = el.children as HTMLCollectionOf<HTMLElement>;
       const slot = items[1].offsetLeft - items[0].offsetLeft;
       const pos = Math.max(0, Math.min(books.length - 1, el.scrollLeft / slot));
@@ -44,13 +38,12 @@ export function Stage({ books, locale, label }: { books: Book[]; locale: Locale;
       for (let i = Math.max(0, n - 2); i < Math.min(items.length, n + 5); i++) items[i].style.setProperty("--off", ((i - pos) * flip).toFixed(3));
       const near = Math.round(pos);
       setAt(near);
-      bar?.setAttribute("content", books[near].g);
     };
     const ask = () => (frame ||= requestAnimationFrame(look));
     const size = new ResizeObserver(ask);
     size.observe(stage);
     el.addEventListener("scroll", ask, { passive: true });
-    // The opening has played. Coming back from the shelf shouldn't play it again.
+    // The opening has played, and shouldn't play again.
     const opened = setTimeout(() => document.documentElement.classList.remove("first"), 1900);
     return () => {
       clearTimeout(opened);
@@ -85,7 +78,7 @@ export function Stage({ books, locale, label }: { books: Book[]; locale: Locale;
         {books.map((b, i) => (
           <li key={b.i} className="bk" style={{ "--w": b.w, "--h": b.h, "--g": b.g, "--off": Math.min(i, 4) * flip } as CSSProperties}>
             <a href={href(locale, `/book/${b.i}`)} data-b={b.i} lang={b.l} aria-label={bookName(b, locale)}>
-              <Thing book={b} eager={i === 0} large solid />
+              <Thing book={b} eager={i === 0} sizes="(min-width: 900px) 420px, 220px" solid />
             </a>
           </li>
         ))}
@@ -94,6 +87,7 @@ export function Stage({ books, locale, label }: { books: Book[]; locale: Locale;
         <p className="stage-a" lang={books[at].l} aria-hidden="true">
           <bdi>{books[at].a}</bdi>
         </p>
+        <p className="stage-x">{books[at].x}</p>
         <AddButton book={books[at]} locale={locale} />
         <div className="stage-nav">
           <button type="button" className="icon-btn" disabled={at === 0} onClick={() => go(-flip as 1 | -1)} aria-label={d.previousBook}>

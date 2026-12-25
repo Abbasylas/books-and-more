@@ -64,8 +64,8 @@ export const want = (title: string) => {
   return clean;
 };
 
-/** How books are shown. Covers unless the visitor picks the shelf. */
-const views = keep<View>("bam-view", "localStorage", "covers", (v) => (v === "shelf" || v === "list" ? v : "covers"));
+/** How a page of books is shown. A shelf unless the visitor picks the list. */
+const views = keep<View>("bam-books", "localStorage", "shelf", (v) => (v === "list" ? v : "shelf"));
 export const view = {
   ...views,
   set(next: View) {

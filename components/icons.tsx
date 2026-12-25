@@ -16,19 +16,25 @@ export const Arrow = ({ back }: { back?: boolean }) => (
     <path d="M4 12h15.500M13 5.500l6.500 6.500-6.500 6.500" />
   </svg>
 );
-export const CoversIcon = () => (
+export const Menu = () => (
+  <svg {...base} strokeWidth={2.6}>
+    <path d="M3 7h18M3 12.500h18M3 18h18" />
+  </svg>
+);
+/** The visitor's list: a small stack of books. */
+export const Bag = () => (
   <svg {...base}>
-    <path d="M4 3.500h7v10H4zM14 3.500h6v10h-6zM4 17v3.500M11 17v3.500M4 17h7M14 20.500V17h6v3.500" />
+    <path d="M5 4h13.500v5H5zM3.500 9.500H17v5H3.500zM5 15h14.500v5H5z" />
   </svg>
 );
 export const ShelfIcon = () => (
   <svg {...base}>
-    <path d="M4 4v13M8 6.500V17M12 4v13M15.500 6.200 19.500 17M2.500 20.500h19" />
+    <path d="M5 4h5v11H5zM14 4h5v11h-5zM2.500 19.500h19" />
   </svg>
 );
 export const ListIcon = () => (
   <svg {...base}>
-    <path d="M4 6h16M4 12h16M4 18h16" />
+    <path d="M4 4.500h5v6H4zM4 14h5v6H4zM13 6h7.500M13 9.500h5M13 15.500h7.500M13 19h5" />
   </svg>
 );
 export const WhatsApp = () => (

@@ -1,6 +1,8 @@
 import catalogue from "@/data/catalogue.json";
 import grounds from "@/data/grounds.json";
+import aboutData from "@/data/about.json";
 import shelfData from "@/data/shelves.json";
+import themeData from "@/data/themes.json";
 import type { Book, Locale, Shelf } from "./types";
 
 // Server side only: the full catalogue never travels with a page.
@@ -15,6 +17,26 @@ export const shelves: Shelf[] = shelfData.shelves.map(({ id, name }) => ({
   count: books.filter((b) => b.s === id).length,
   withoutMature: books.filter((b) => b.s === id && calm(b)).length,
 }));
+
+type ThemeSource = { id: string; name: Record<Locale, string>; books?: string[]; langs?: string[] };
+const themeBooks = (t: ThemeSource) => (t.books ? t.books.map((id) => byId.get(id)).filter((b) => b !== undefined) : books.filter((b) => t.langs!.includes(b.l)));
+export const themes: Shelf[] = (themeData.themes as ThemeSource[]).map((t) => ({
+  id: t.id,
+  name: t.name,
+  ground: grounds[t.id as keyof typeof grounds],
+  count: themeBooks(t).length,
+  withoutMature: themeBooks(t).filter(calm).length,
+}));
+/** Every book of a theme, in the order it was listed, or by colour for a language. */
+export function inTheme(id: string) {
+  const t = (themeData.themes as ThemeSource[]).find((x) => x.id === id)!;
+  return t.books ? themeBooks(t) : byColour(themeBooks(t));
+}
+
+const about = aboutData as Record<string, Record<Locale, string>>;
+export const aboutOf = (id: string, locale: Locale) => about[id][locale];
+/** The same books, each with its description in the language of the page. */
+export const told = (list: Book[], locale: Locale): Book[] => list.map((b) => ({ ...b, x: aboutOf(b.i, locale) }));
 
 /** Same numbers for the same seed, so the site looks the same on every visit. */
 function dice(seed: string) {

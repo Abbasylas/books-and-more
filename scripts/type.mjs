@@ -74,3 +74,31 @@ export function fit(text, length, depth, { rtl = false, max = 60, maxLines = 3, 
   while (words.length > 1 && width(`${words.join(" ")}…`) * floor > length) words.pop();
   return { size: floor, lines: [`${words.join(" ")}…`], cut: true };
 }
+
+/**
+ * A title set like a poster: every line is as wide as the box, so each has its
+ * own size. Sizes are in hundredths of the box width, and so is `height`.
+ */
+export function poster(text, { rtl = false, target = 0.68, max = 46 } = {}) {
+  const lead = rtl ? 1 : 0.82;
+  const words = text.split(" ");
+  let best = null;
+  const weigh = (lines) => {
+    // A hair under the full width, so rounding never pushes a letter out.
+    const sizes = lines.map((l) => Math.min(max, 99 / width(l)));
+    const height = sizes.reduce((sum, s) => sum + s * lead, 0);
+    const over = Math.log(height / (target * 100));
+    const uneven = Math.log(Math.max(...sizes) / Math.min(...sizes));
+    const loose = sizes.filter((s) => s === max).length;
+    const cost = (over > 0 ? over * 2.2 : -over) + uneven * 0.55 + loose * 0.35;
+    if (!best || cost < best.cost - 1e-9) best = { cost, height, lines, sizes };
+  };
+  const walk = (start, lines) => {
+    if (start === words.length) return weigh(lines);
+    if (lines.length === 7) return;
+    for (let i = start + 1; i <= words.length; i++) walk(i, [...lines, words.slice(start, i).join(" ")]);
+  };
+  walk(0, []);
+  const round = (n) => Math.floor(n * 100) / 100;
+  return { height: Math.ceil(best.height * 10) / 10, lines: best.lines.map((l, n) => [l, round(best.sizes[n])]) };
+}

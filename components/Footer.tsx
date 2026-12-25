@@ -23,6 +23,7 @@ export function Footer({ locale }: { locale: Locale }) {
       </div>
       <div className="foot-small">
         <p>{d.footerLine}</p>
+        <Link href={href(locale, "/categories")}>{d.allCategories}</Link>
         <Link href={href(locale, "/how-to-order")}>{d.howToOrder}</Link>
         {books.some((b) => b.o) && (
           <p>

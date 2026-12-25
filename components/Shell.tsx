@@ -1,29 +1,30 @@
 import type { ReactNode } from "react";
 import { fonts } from "@/app/fonts";
-import { shelves } from "@/lib/books";
+import { shelves, themes } from "@/lib/books";
 import { dict } from "@/lib/i18n";
-import { INSTAGRAM, WHATSAPP } from "@/lib/shop";
+import { INSTAGRAM, NAME, WHATSAPP } from "@/lib/shop";
 import { viewScript } from "@/lib/boot";
-import type { Locale } from "@/lib/types";
+import type { Locale, Shelf } from "@/lib/types";
 import { Detail } from "./Detail";
-import { Dock } from "./Dock";
 import { Footer } from "./Footer";
-import { Header } from "./Header";
 import { ListSheet } from "./ListSheet";
+import { MenuSheet } from "./MenuSheet";
+import { NavBar } from "./NavBar";
 import { SearchSheet } from "./SearchSheet";
 
 export function Shell({ locale, children }: { locale: Locale; children: ReactNode }) {
+  const link = (s: Shelf) => ({ id: s.id, name: s.name[locale], ground: s.ground, count: s.withoutMature });
   return (
     <html lang={locale} dir={dict(locale).dir} className={fonts} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: viewScript }} />
         <div id="site">
-          <Header locale={locale} />
+          <NavBar locale={locale} name={NAME} />
           {children}
           <Footer locale={locale} />
         </div>
-        <Dock locale={locale} />
-        <SearchSheet locale={locale} shelves={shelves.map((s) => ({ id: s.id, name: s.name[locale], ground: s.ground }))} />
+        <MenuSheet locale={locale} shelves={shelves.map(link)} themes={themes.map(link)} />
+        <SearchSheet locale={locale} shelves={[...shelves.map((s) => ({ ...link(s), to: `/shelf/${s.id}` })), ...themes.map((t) => ({ ...link(t), to: `/theme/${t.id}` }))]} />
         <Detail locale={locale} />
         <ListSheet locale={locale} number={WHATSAPP.e164} dm={INSTAGRAM.dm} />
       </body>

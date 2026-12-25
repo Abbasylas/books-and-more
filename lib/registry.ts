@@ -1,4 +1,4 @@
-import type { Book } from "./types";
+import type { Book, Locale } from "./types";
 
 /** Books currently on screen, so a tap can be answered without a download. */
 const seen = new Map<string, Book>();
@@ -30,3 +30,24 @@ export const fetchBook = async (id: string) => {
     return undefined;
   }
 };
+
+const told = new Map<Locale, Promise<Record<string, string>>>();
+
+/** What a book is about, for books that came from search and brought no text. */
+export function aboutBook(id: string, locale: Locale): Promise<string | undefined> {
+  let all = told.get(locale);
+  if (!all) {
+    all = fetch(`/data/about-${locale}.json`).then((r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json() as Promise<Record<string, string>>;
+    });
+    told.set(locale, all);
+  }
+  return all.then(
+    (t) => t[id],
+    () => {
+      told.delete(locale);
+      return undefined;
+    },
+  );
+}

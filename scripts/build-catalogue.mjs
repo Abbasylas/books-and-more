@@ -4,11 +4,14 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { contrast, coverHue, far, fromOklch, ground, INK, mix, PAPER, readable, textOn } from "./colour.mjs";
-import { fit, width } from "./type.mjs";
+import { fit, poster, width } from "./type.mjs";
+import { dict } from "../lib/i18n.ts";
 
 const json = async (f) => JSON.parse(await readFile(new URL(`../data/${f}`, import.meta.url), "utf8"));
 const raw = await json("books.json");
 const shelves = (await json("shelves.json")).shelves.map((s) => s.id);
+const themes = (await json("themes.json")).themes;
+const about = await json("about.json");
 const covers = existsSync(new URL("../data/covers.json", import.meta.url)) ? await json("covers.json") : {};
 
 /** The hue of each shelf, for its page and for books that bring no colour of their own. */
@@ -130,9 +133,9 @@ for (const b of raw) {
   const [bg, text] = readable(back);
   if (!far(accent, bg)) accent = mix(bg, text, 0.62);
 
-  /* type on the front, and at full screen. The screen fit is in hundredths of the box width. */
+  /* type on the front, and at full screen */
   const front = fit(title, 104, 108, { rtl, max: rtl ? 44 : 52, maxLines: 6 });
-  const screen = fit(title, 100, rtl ? 45 : 50, { rtl, max: rtl ? 27 : 31, maxLines: 5, earn: 1.06 });
+  const screen = poster(title, { rtl });
 
   out.push({
     i: b.id,
@@ -155,7 +158,7 @@ for (const b of raw) {
     u: hue ?? undefined,
     f: [spine.size, spine.lines, spine.author ? 1 : 0, spine.foot ?? 0],
     c: [front.size, front.lines],
-    T: [screen.size, screen.lines],
+    T: [screen.height, screen.lines],
   });
 }
 
@@ -174,10 +177,24 @@ out.sort(
 );
 
 await mkdir(new URL("../public/data/", import.meta.url), { recursive: true });
-await writeFile(new URL("../data/grounds.json", import.meta.url), JSON.stringify(Object.fromEntries(shelves.map((s) => [s, ground(HUE[s])])), null, 1));
+await writeFile(new URL("../data/grounds.json", import.meta.url), JSON.stringify(Object.fromEntries([...shelves.map((s) => [s, ground(HUE[s])]), ...themes.map((t) => [t.id, ground(t.hue)])]), null, 1));
 const text = JSON.stringify(out);
 await writeFile(new URL("../data/catalogue.json", import.meta.url), text);
 await writeFile(new URL("../public/data/catalogue.json", import.meta.url), text);
+
+// What each book is about, one file per language, fetched only when a page didn't bring it.
+for (const lang of ["en", "ar"]) {
+  const lines = Object.fromEntries(out.map((b) => [b.i, about[b.i]?.[lang]]));
+  const none = Object.keys(lines).filter((id) => !lines[id]);
+  if (none.length) throw new Error(`No ${lang} description for ${none.join(", ")}`);
+  await writeFile(new URL(`../public/data/about-${lang}.json`, import.meta.url), JSON.stringify(lines));
+}
+// The line under the first screen, set once for phones and once for wide windows.
+const say = (locale) => ({
+  narrow: poster(dict(locale).tagline, { rtl: locale === "ar", target: 0.95 }),
+  wide: poster(dict(locale).tagline, { rtl: locale === "ar", target: 0.24 }),
+});
+await writeFile(new URL("../data/say.json", import.meta.url), JSON.stringify({ en: say("en"), ar: say("ar") }, null, 1));
 
 const low = (f) => Math.min(...out.map(f)).toFixed(2);
 console.log(`${out.length} books, ${out.filter((b) => b.p || b.o).length} with a cover picture`);

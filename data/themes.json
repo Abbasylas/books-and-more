@@ -1,0 +1,19 @@
+{
+ "_": "Collections that cut across the categories. A theme lists its books, or the languages it gathers.",
+ "themes": [
+  { "id": "arabic", "name": { "en": "Arabic Books", "ar": "كتب عربية" }, "hue": 40, "langs": ["ar"] },
+  {
+   "id": "autumn", "name": { "en": "Autumn Romance", "ar": "رومانسية الخريف" }, "hue": 65,
+   "books": ["the-pumpkin-spice-cafe", "the-cinnamon-bun-book-store", "the-dead-romantics", "its-different-this-time", "pumpkin-spice-everything-nice", "the-kiss-curse", "falling-like-leaves", "love-and-lattes-at-pumpkin-hollow", "the-seven-year-slip", "spookily-yours", "best-hex-ever", "the-undertaking-of-hart-and-mercy"]
+  },
+  {
+   "id": "witches", "name": { "en": "Witches", "ar": "ساحرات" }, "hue": 300,
+   "books": ["the-very-secret-society-of-irregular-witches", "the-late-night-witches", "cackle", "the-ex-hex", "rewitched", "weyward", "the-coven", "spellbound", "the-witches-of-bone-hill", "practical-magic", "lifestyles-of-the-witch-ageless", "paybacks-a-witch"]
+  },
+  {
+   "id": "vampires", "name": { "en": "Vampires", "ar": "مصّاصو الدماء" }, "hue": 18,
+   "books": ["twilight", "a-dowry-of-blood", "on-wings-of-blood", "interview-with-the-vampire", "blood-orange", "bride", "the-scarlet-veil", "carmilla", "vow-of-eternal-night", "nestlings", "coffin-moon", "so-thirsty"]
+  },
+  { "id": "french", "name": { "en": "French & Portuguese", "ar": "بالفرنسية والبرتغالية" }, "hue": 235, "langs": ["fr", "pt"] }
+ ]
+}

@@ -8,12 +8,12 @@ import { useAlong } from "@/lib/useAlong";
 import { Tile } from "./Book";
 import { Arrow } from "./icons";
 
-/** One run of books: colour blocks edge to edge, or spines on a line. */
-export function Row({ books, locale, label, tall }: { books: Book[]; locale: Locale; label: string; tall?: boolean }) {
+/** One run of books standing on a board that carries on past the edge. */
+export function Row({ books, locale, label }: { books: Book[]; locale: Locale; label: string }) {
   register(books);
   const row = useAlong<HTMLUListElement>(books);
   return (
-    <div className={`rail${tall ? " rail-tall" : ""}`}>
+    <div className="rail">
       <ul ref={row} className="row" data-row aria-label={label}>
         {books.map((b) => (
           <Tile key={b.i} book={b} locale={locale} />
@@ -53,7 +53,7 @@ function Nudge({ row, locale }: { row: RefObject<HTMLUListElement | null>; local
   };
   return (
     <div className="nudge">
-      <button type="button" tabIndex={-1} className="icon-btn" disabled={at[0]} onClick={() => go(-1)} aria-label={d.back}>
+      <button type="button" tabIndex={-1} className="icon-btn" disabled={at[0]} onClick={() => go(-1)} aria-label={d.previousBook}>
         <Arrow back />
       </button>
       <button type="button" tabIndex={-1} className="icon-btn" disabled={at[1]} onClick={() => go(1)} aria-label={d.along}>

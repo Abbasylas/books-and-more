@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Book, Locale } from "@/lib/types";
 import { dict } from "@/lib/i18n";
+import { aboutBook } from "@/lib/registry";
 import { EASE, still, turnOf } from "@/lib/turn";
 import { AddButton } from "./AddButton";
 import { Thing } from "./Book";
@@ -21,7 +22,7 @@ export function Solo({ book, locale, heading, id }: { book: Book; locale: Locale
             <bdi>{book.a}</bdi>
           </p>
         )}
-        <p>
+        <p className="solo-m">
           {book.r && (
             <span className="block">
               <bdi>{book.n ? d.seriesPlace(book.n, book.r) : d.seriesOnly(book.r)}</bdi>
@@ -31,10 +32,25 @@ export function Solo({ book, locale, heading, id }: { book: Book; locale: Locale
           <span className="block">{d.languages[book.l]}</span>
         </p>
         <AddButton book={book} locale={locale} />
+        <About book={book} locale={locale} />
         <p className="solo-note">{d.confirms}</p>
       </div>
     </article>
   );
+}
+
+/** What the book is about. A book opened from search didn't bring it along, so it is fetched. */
+function About({ book, locale }: { book: Book; locale: Locale }) {
+  const [text, setText] = useState(book.x ?? "");
+  useEffect(() => {
+    if (book.x) return;
+    let on = true;
+    aboutBook(book.i, locale).then((t) => on && t && setText(t));
+    return () => {
+      on = false;
+    };
+  }, [book, locale]);
+  return <p className="solo-x">{text}</p>;
 }
 
 /** The book turns under a finger, and turns back when it is let go. */
@@ -71,8 +87,8 @@ function Turnable({ book }: { book: Book }) {
         const now = drag.current;
         drag.current = null;
         if (!now) return;
-        // A tap shows the spine, and another brings the cover back.
-        if (!now.moved) settle(turnOf(object()) > 60 ? "" : "90deg", 520);
+        // A tap turns it to the side, and another brings the cover back.
+        if (!now.moved) settle(turnOf(object()) > 50 ? "" : "62deg", 520);
         else settle("", 700);
       }}
       onPointerCancel={() => {
@@ -81,7 +97,7 @@ function Turnable({ book }: { book: Book }) {
       }}
       aria-hidden="true"
     >
-      <Thing book={book} eager large solid />
+      <Thing book={book} eager sizes="(min-width: 900px) 460px, 300px" solid />
     </div>
   );
 }

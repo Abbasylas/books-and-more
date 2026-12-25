@@ -7,7 +7,7 @@ import { orderMessage, whatsappLink } from "@/lib/message";
 import { closeLayer, openLayer } from "@/lib/layers";
 import { sheets } from "@/lib/sheets";
 import { list, remove } from "@/lib/store";
-import { Close, Instagram, WhatsApp } from "./icons";
+import { Arrow, Close, Instagram, WhatsApp } from "./icons";
 
 /** The visitor's list, and the two ways to send it. */
 export function ListSheet({ locale, number, dm }: { locale: Locale; number: string; dm: string }) {
@@ -25,7 +25,7 @@ export function ListSheet({ locale, number, dm }: { locale: Locale; number: stri
     sheets.list = () => {
       const el = sheet.current!;
       setCopy("");
-      openLayer(el, () => closeLayer(el));
+      openLayer(el, () => closeLayer(el), { step: true });
       el.focus({ preventScroll: true });
     };
   }, []);
@@ -51,35 +51,30 @@ export function ListSheet({ locale, number, dm }: { locale: Locale; number: stri
       <div className="sheet-out" onClick={close} />
       <div className="sheet-in">
         <div className="sheet-top">
-          <h2 id="list-title">{d.myList}</h2>
-          <button type="button" className="icon-btn" onClick={close} aria-label={d.closeList}>
-            <Close />
+          <button type="button" className="back" onClick={close}>
+            <Arrow back />
+            <span>{d.back}</span>
           </button>
+          <h2 id="list-title">{d.myList}</h2>
         </div>
         {items.length === 0 ? (
           <p className="max-w-[26ch] pb-6 text-[21px] leading-snug">{d.listEmpty}</p>
         ) : (
           <>
-            <ul className="mb-6">
+            <ul className="items">
               {items.map((i) => (
-                <li key={i.id} className="item">
-                  <span className="item-pic" style={{ "--b": i.color } as CSSProperties}>
+                <li key={i.id} className={`item${i.wanted ? " item-wanted" : ""}`} style={{ "--g": i.ground ?? "#ffd43b", "--b": i.color } as CSSProperties}>
+                  <span className="item-pic" lang={i.lang}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {i.pic && <img src={i.pic} alt="" width={40} height={60} />}
+                    {i.pic ? <img src={i.pic} alt="" width={72} height={108} /> : <span aria-hidden="true">{i.title}</span>}
                   </span>
-                  <span className="min-w-0 flex-1" lang={i.lang}>
-                    <span className="block text-[21px] font-black leading-[1.05]">
+                  <span className="item-t" lang={i.lang}>
+                    <strong>
                       <bdi>{i.title}</bdi>
-                    </span>
-                    {i.wanted ? (
-                      <span className="text-soft" lang={locale}>
-                        {d.wanted}
-                      </span>
-                    ) : (
-                      i.author && <bdi className="text-soft">{i.author}</bdi>
-                    )}
+                    </strong>
+                    {i.wanted ? <span lang={locale}>{d.wanted}</span> : i.author && <bdi>{i.author}</bdi>}
                   </span>
-                  <button type="button" className="icon-btn -me-2.5" onClick={() => remove(i.id)} aria-label={d.removeItem(i.title)}>
+                  <button type="button" className="icon-btn" onClick={() => remove(i.id)} aria-label={d.removeItem(i.title)}>
                     <Close />
                   </button>
                 </li>

@@ -5,10 +5,12 @@ import type { View } from "./types";
 export const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const EASE = "cubic-bezier(0.3, 0.7, 0.1, 1)";
 
-/** What a book is standing at right now: 0 shows its cover, 90 its spine. */
+/** How far a book is turned right now: 0 shows its cover, 90 its spine. */
 export const turnOf = (object: Element) => parseFloat(getComputedStyle(object).getPropertyValue("--turn")) || 0;
 
 const near = (r: DOMRect) => r.width > 0 && r.bottom > -80 && r.top < innerHeight + 80 && r.right > -80 && r.left < innerWidth + 80;
+
+const groundOf = (o: Element) => o.closest("li")?.querySelector(".g")?.getBoundingClientRect();
 
 type Seen = { box: DOMRect; ground?: DOMRect; turn: number };
 
@@ -20,7 +22,7 @@ function look() {
     part.dataset.near = "";
     for (const o of part.querySelectorAll<HTMLElement>("[data-o]")) {
       const box = o.getBoundingClientRect();
-      if (near(box)) seen.set(o, { box, ground: o.closest("li")?.getBoundingClientRect(), turn: turnOf(o) });
+      if (near(box)) seen.set(o, { box, ground: groundOf(o), turn: turnOf(o) });
     }
   }
   return seen;
@@ -42,7 +44,7 @@ export function travel(change: () => void, duration = 620) {
   for (const o of new Set([...now.keys(), ...was.keys()])) {
     if (!o.isConnected) continue;
     const from = was.get(o);
-    const to = now.get(o) ?? { box: o.getBoundingClientRect(), ground: o.closest("li")?.getBoundingClientRect(), turn: turnOf(o) };
+    const to = now.get(o) ?? { box: o.getBoundingClientRect(), ground: groundOf(o), turn: turnOf(o) };
     if (!to.box.width) continue;
     if (!from) {
       trips.push(() => o.animate({ opacity: [0, 1] }, { duration: 260, delay: 200, fill: "backwards" }));
@@ -76,41 +78,14 @@ export function travel(change: () => void, duration = 620) {
   });
 }
 
-/** Which book a row was on when the view last changed, for as long as nobody scrolls it. */
-const places = new WeakMap<Element, { li: Element; left: number }>();
-
-/** For every row on screen, the book it is on, and a way to go back to it. */
-function holdRows() {
-  const rows = [...document.querySelectorAll<HTMLElement>("#site [data-mark] .row")].filter((r) => near(r.getBoundingClientRect()));
-  const middle = (r: DOMRect) => r.left + r.width / 2;
-  const kept = rows.map((row) => {
-    const place = places.get(row);
-    if (place && Math.abs(place.left - row.scrollLeft) < 3) return { row, li: place.li };
-    if (!row.scrollLeft) return { row, li: row.children[0] };
-    const centre = middle(row.getBoundingClientRect());
-    const off = (li: Element) => Math.abs(middle(li.getBoundingClientRect()) - centre);
-    return { row, li: [...row.children].reduce((a, b) => (off(b) < off(a) ? b : a)) };
-  });
-  return () => {
-    const moves = kept.map(({ row, li }) => middle(li.getBoundingClientRect()) - middle(row.getBoundingClientRect()));
-    kept.forEach(({ row, li }, n) => {
-      row.scrollBy({ left: moves[n], behavior: "instant" });
-      places.set(row, { li, left: row.scrollLeft });
-    });
-  };
-}
-
-/** Switches between covers and shelf, and keeps the visitor's place on the page. */
+/** Switches between shelf and list. Every book on screen travels, and the page keeps its place. */
 export function show(next: View) {
   if (view.read() === next) return;
-  document.documentElement.classList.remove("first");
-  const marks = [...document.querySelectorAll<HTMLElement>("#site [data-mark]")];
-  const here = scrollY < 40 ? undefined : marks.find((m) => m.getBoundingClientRect().bottom > 120);
+  const all = [...document.querySelectorAll<HTMLElement>("#site .books > li")];
+  const here = scrollY < 40 ? undefined : all.find((li) => li.getBoundingClientRect().bottom > 160);
   const top = here?.getBoundingClientRect().top ?? 0;
-  const putBack = holdRows();
   travel(() => {
     view.set(next);
-    putBack();
-    if (here) scrollBy({ top: here.getBoundingClientRect().top - Math.max(top, 0), behavior: "instant" });
+    if (here) scrollBy({ top: here.getBoundingClientRect().top - Math.max(top, 140), behavior: "instant" });
   });
 }

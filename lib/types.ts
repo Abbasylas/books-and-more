@@ -22,14 +22,16 @@ export type Book = {
   /** hue of that colour, if the cover has one */ u?: number;
   /** spine type: size, lines, shows author, foot length */ f: [number, string[], 0 | 1, number];
   /** type on a cover we set ourselves: size, lines */ c: [number, string[]];
-  /** title at full screen: size in hundredths of its box, lines */ T: [number, string[]];
+  /** title at full screen, in hundredths of the box width: height, then each line and its size */ T: [number, [string, number][]];
+  /** what it is about, in the language of the page. Added per page, see `told` in lib/books.ts */ x?: string;
 };
 
 export const LAYOUTS = ["plain", "over", "head", "foot"] as const;
 
-export type View = "covers" | "shelf" | "list";
+export type View = "shelf" | "list";
 
+/** A category or a theme: anything with a page of its own full of books. */
 export type Shelf = { id: string; name: Record<Locale, string>; ground: string; count: number; withoutMature: number };
 
 /** A line on the visitor's list: a book, or a title they asked us to find. */
-export type ListItem = { id: string; title: string; author?: string; lang?: string; color?: string; pic?: string; wanted?: true };
+export type ListItem = { id: string; title: string; author?: string; lang?: string; color?: string; ground?: string; pic?: string; wanted?: true };

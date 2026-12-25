@@ -8,7 +8,7 @@ import { fetchBook, lookup } from "@/lib/registry";
 import { sheets } from "@/lib/sheets";
 import { list } from "@/lib/store";
 import { EASE, still, turnOf } from "@/lib/turn";
-import { Close } from "./icons";
+import { Arrow } from "./icons";
 import { Solo } from "./Solo";
 
 type Out = { book: Book; from: HTMLElement };
@@ -17,10 +17,11 @@ type Out = { book: Book; from: HTMLElement };
 function origin(from: HTMLElement, object: HTMLElement) {
   const own = from.querySelector<HTMLElement>("[data-o]");
   const r = (own ?? from).getBoundingClientRect();
-  const block = ((from.closest(".stage-row") ? own : from.closest("li")) ?? from).getBoundingClientRect();
+  const bay = [".g", ".bay"].map((c) => from.querySelector(c)?.getBoundingClientRect()).find((b) => b?.width);
+  const block = (!from.closest(".stage-row") && bay) || (own ?? from).getBoundingClientRect();
   // The first screen already has the book's colour and its title.
   const place = from.closest<HTMLElement>(".stage-row > li")?.style.getPropertyValue("--off");
-  const staged = document.documentElement.dataset.view !== "shelf" && !!place && Math.abs(parseFloat(place)) < 0.5;
+  const staged = !!place && Math.abs(parseFloat(place)) < 0.5;
   const to = object.getBoundingClientRect();
   const side = (n: number) => `${Math.max(0, n).toFixed(1)}px`;
   return {
@@ -157,7 +158,8 @@ export function Detail({ locale }: { locale: Locale }) {
   useEffect(() => {
     shut.current = close;
     if (!out) return;
-    const back = () => close(true);
+    // Closing a panel that was opened over the book is also a step back, but not from the book.
+    const back = (e: PopStateEvent) => e.state?.book !== out.book.i && close(true);
     window.addEventListener("popstate", back);
     return () => window.removeEventListener("popstate", back);
   }, [out, close]);
@@ -168,8 +170,9 @@ export function Detail({ locale }: { locale: Locale }) {
         <>
           <div className="flood" style={{ background: out.book.g }} />
           <div className="detail-top">
-            <button type="button" className="icon-btn" onClick={() => close(false)} aria-label={d.close}>
-              <Close />
+            <button type="button" className="back" onClick={() => close(false)}>
+              <Arrow back />
+              <span>{d.back}</span>
             </button>
             {count > 0 && (
               <button type="button" className="text-btn" onClick={() => sheets.list()}>
@@ -177,7 +180,7 @@ export function Detail({ locale }: { locale: Locale }) {
               </button>
             )}
           </div>
-          <Solo book={out.book} locale={locale} heading="h2" id="detail-title" />
+          <Solo key={out.book.i} book={out.book} locale={locale} heading="h2" id="detail-title" />
         </>
       )}
     </div>

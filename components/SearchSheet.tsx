@@ -11,7 +11,7 @@ import { useAlong } from "@/lib/useAlong";
 import { AdultSwitch } from "./AdultSwitch";
 import { Ask } from "./Ask";
 import { Tile } from "./Book";
-import { Close } from "./icons";
+import { Arrow } from "./icons";
 
 type Finder = (query: string, adult: boolean) => Book[];
 let finder: Promise<Finder> | null = null;
@@ -27,7 +27,7 @@ const loadFinder = () =>
       throw e;
     }));
 
-type ShelfLink = { id: string; name: string; ground: string };
+type ShelfLink = { id: string; to: string; name: string; ground: string };
 
 /** Search over the whole screen. Before anything is typed it offers the shelves. */
 export function SearchSheet({ locale, shelves }: { locale: Locale; shelves: ShelfLink[] }) {
@@ -43,7 +43,7 @@ export function SearchSheet({ locale, shelves }: { locale: Locale; shelves: Shel
   useEffect(() => {
     const open = () => {
       const el = sheet.current!;
-      openLayer(el, () => closeLayer(el));
+      openLayer(el, () => closeLayer(el), { step: true });
       input.current?.focus({ preventScroll: true });
       input.current?.select();
       loadFinder().then(
@@ -68,6 +68,10 @@ export function SearchSheet({ locale, shelves }: { locale: Locale; shelves: Shel
   return (
     <div ref={sheet} popover="manual" role="dialog" aria-modal="true" className="find" aria-label={d.search}>
       <form role="search" className="find-top" onSubmit={(e) => (e.preventDefault(), input.current?.blur())}>
+        <button type="button" className="back" onClick={() => closeLayer(sheet.current!)}>
+          <Arrow back />
+          <span>{d.back}</span>
+        </button>
         <input
           ref={input}
           type="search"
@@ -81,15 +85,12 @@ export function SearchSheet({ locale, shelves }: { locale: Locale; shelves: Shel
           maxLength={100}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <button type="button" className="icon-btn" onClick={() => closeLayer(sheet.current!)} aria-label={d.closeSearch}>
-          <Close />
-        </button>
       </form>
       {!active && (
         <ul className="find-shelves">
           {shelves.map((s) => (
-            <li key={s.id}>
-              <a href={href(locale, `/shelf/${s.id}`)} style={{ "--g": s.ground } as CSSProperties}>
+            <li key={s.to}>
+              <a href={href(locale, s.to)} style={{ "--g": s.ground } as CSSProperties}>
                 {s.name}
               </a>
             </li>
@@ -103,7 +104,7 @@ export function SearchSheet({ locale, shelves }: { locale: Locale; shelves: Shel
         </div>
       )}
       {results && results.length > 0 && (
-        <ul ref={grid} className="mosaic" data-row aria-label={d.found(results.length)}>
+        <ul ref={grid} className="books" data-row aria-label={d.found(results.length)}>
           {results.map((b) => (
             <Tile key={b.i} book={b} locale={locale} />
           ))}
