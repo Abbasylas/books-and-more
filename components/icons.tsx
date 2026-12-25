@@ -27,6 +27,16 @@ export const Bag = () => (
     <path d="M5 4h13.500v5H5zM3.500 9.500H17v5H3.500zM5 15h14.500v5H5z" />
   </svg>
 );
+export const Pin = () => (
+  <svg {...base}>
+    <path d="M12 21.500c4.500-4.800 7-8.500 7-12a7 7 0 1 0-14 0c0 3.500 2.500 7.200 7 12zM12 7v5M9.500 9.500h5" />
+  </svg>
+);
+export const Tick = () => (
+  <svg {...base} strokeWidth={3}>
+    <path d="m4.500 12.500 5 5L19.500 7" />
+  </svg>
+);
 export const ShelfIcon = () => (
   <svg {...base}>
     <path d="M5 4h5v11H5zM14 4h5v11h-5zM2.500 19.500h19" />

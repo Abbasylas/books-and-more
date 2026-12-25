@@ -1,6 +1,8 @@
 # Books And More
 
-The website of Books And More, a Lebanese bookshop. 771 books, in English and Arabic. The home page leads to 15 categories and 5 themes. Visitors look at the books on shelves or as a list, open one to read what it is about, put books on a list and send the list on WhatsApp or Instagram. There are no prices, payments or accounts.
+The website of Books And More, a Lebanese bookshop. 771 books, in English and Arabic. The home page leads to 15 categories and 5 themes. Visitors look at the books on shelves or as a list, open one to read what it is about, put books on a list add a phone number and where to deliver, and send it all on WhatsApp or Instagram. There are no prices, payments or accounts.
+
+The phone number, address and location go only into that message. The site has no server to send them to, and the browser forgets them when the tab closes. The location button needs `https`, which Vercel gives, or `localhost`.
 
 It builds to plain files, so it needs no server and no database.
 

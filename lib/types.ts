@@ -35,3 +35,9 @@ export type Shelf = { id: string; name: Record<Locale, string>; ground: string; 
 
 /** A line on the visitor's list: a book, or a title they asked us to find. */
 export type ListItem = { id: string; title: string; author?: string; lang?: string; color?: string; ground?: string; pic?: string; wanted?: true };
+
+/** Where someone was standing, and how many metres that may be off. */
+export type Pin = { lat: number; lng: number; within: number };
+
+/** What the shop needs to bring an order. */
+export type Delivery = { phone: string; city: string; address: string; pin: Pin | null; note: string };

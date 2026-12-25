@@ -1,9 +1,12 @@
-import type { ListItem, Locale } from "./types.ts";
+import type { Delivery, ListItem, Locale } from "./types.ts";
 import { dict } from "./i18n.ts";
+import { readPhone } from "./phone.ts";
+import { mapLink } from "./place.ts";
 
 /** The order, as the shop will read it in the chat. */
-export function orderMessage(items: ListItem[], locale: Locale, city = "", note = "") {
+export function orderMessage(items: ListItem[], locale: Locale, to: Partial<Delivery> = {}) {
   const d = dict(locale);
+  const [phone, city, address, note] = [to.phone, to.city, to.address, to.note].map((v) => v?.trim() ?? "");
   const books = items.filter((i) => !i.wanted);
   const wanted = items.filter((i) => i.wanted);
   const lines: string[] = [];
@@ -19,8 +22,15 @@ export function orderMessage(items: ListItem[], locale: Locale, city = "", note 
     lines.push(books.length ? d.msgFind : d.msgFindOnly);
     wanted.forEach((w) => lines.push(`- ${w.title}`));
   }
-  if (city.trim()) lines.push(`${d.msgCity} ${city.trim()}`);
-  if (note.trim()) lines.push(`${d.msgNote} ${note.trim()}`);
+  // Nothing is brought to someone who only asks whether a book can be found.
+  if (books.length) {
+    // The mark in front keeps the number in order inside an Arabic message.
+    if (phone) lines.push("", `${d.msgPhone} ${d.dir === "rtl" ? "\u200e" : ""}${readPhone(phone) ?? phone}`);
+    if (city) lines.push(`${d.msgCity} ${city}`);
+    if (address) lines.push(`${d.msgAddress} ${address}`);
+    if (to.pin) lines.push(d.msgPin(to.pin.within), mapLink(to.pin));
+  }
+  if (note) lines.push(`${d.msgNote} ${note}`);
   return lines.join("\n");
 }
 

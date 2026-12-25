@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { ListItem, View } from "./types";
+import type { Delivery, ListItem, Pin, View } from "./types";
 
 /** A value kept in the browser. Works in memory when storage is blocked or full. */
 function keep<T>(key: string, area: "localStorage" | "sessionStorage", start: T, valid: (v: unknown) => T) {
@@ -52,6 +52,16 @@ const NONE: ListItem[] = [];
 export const list = keep<ListItem[]>("bam-list", "localStorage", NONE, (v) =>
   Array.isArray(v) ? v.filter((i): i is ListItem => !!i && typeof i.id === "string" && typeof i.title === "string") : NONE,
 );
+const text = (v: unknown) => (typeof v === "string" ? v : "");
+const point = (v: unknown): Pin | null => {
+  const p = v as Partial<Pin> | null;
+  return p && Number.isFinite(p.lat) && Number.isFinite(p.lng) && Number.isFinite(p.within) ? (p as Pin) : null;
+};
+/** Only until the tab closes: long enough to come back from WhatsApp, and nothing stays on a shared phone. */
+export const delivery = keep<Delivery>("bam-delivery", "sessionStorage", { phone: "", city: "", address: "", pin: null, note: "" }, (v) => {
+  const o = (v ?? {}) as Record<string, unknown>;
+  return { phone: text(o.phone), city: text(o.city), address: text(o.address), pin: point(o.pin), note: text(o.note) };
+});
 export const adult = keep<boolean>("bam-adult", "sessionStorage", false, (v) => v === true);
 
 export const add = (item: ListItem) => {

@@ -6,7 +6,8 @@ import { dict } from "@/lib/i18n";
 import { orderMessage, whatsappLink } from "@/lib/message";
 import { closeLayer, openLayer } from "@/lib/layers";
 import { sheets } from "@/lib/sheets";
-import { list, remove } from "@/lib/store";
+import { delivery, list, remove } from "@/lib/store";
+import { Delivery, fieldId, firstMissing } from "./Delivery";
 import { Arrow, Close, Instagram, WhatsApp } from "./icons";
 
 /** The visitor's list, and the two ways to send it. */
@@ -16,10 +17,11 @@ export function ListSheet({ locale, number, dm }: { locale: Locale; number: stri
   const sheet = useRef<HTMLDivElement>(null);
   const close = () => closeLayer(sheet.current!);
   const text = useRef<HTMLTextAreaElement>(null);
-  const [city, setCity] = useState("");
-  const [note, setNote] = useState("");
+  const to = delivery.use();
+  const books = items.some((i) => !i.wanted);
+  const [asked, setAsked] = useState(false);
   const [copy, setCopy] = useState<"" | "done" | "blocked">("");
-  const message = orderMessage(items, locale, city, note);
+  const message = orderMessage(items, locale, to);
 
   useEffect(() => {
     sheets.list = () => {
@@ -33,8 +35,19 @@ export function ListSheet({ locale, number, dm }: { locale: Locale; number: stri
     if (copy === "blocked") text.current?.select();
   }, [copy]);
 
+  /** Stops an order the shop couldn't deliver, and goes to what is missing. */
+  const ready = (e: React.MouseEvent) => {
+    const gap = books ? firstMissing(delivery.read()) : undefined;
+    setAsked(!!gap);
+    if (!gap) return true;
+    e.preventDefault();
+    document.getElementById(fieldId(gap))?.focus();
+    return false;
+  };
+
   // The chat opens from the link itself, so no pop-up blocker gets in the way.
   const toInstagram = (e: React.MouseEvent) => {
+    if (!ready(e)) return;
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(message).then(
         () => setCopy("done"),
@@ -80,21 +93,19 @@ export function ListSheet({ locale, number, dm }: { locale: Locale; number: stri
                 </li>
               ))}
             </ul>
-            <label className="mb-4 block">
-              <span className="mb-1 block">
-                {d.city} <span className="text-soft">({d.optional})</span>
-              </span>
-              <input className="field" value={city} maxLength={60} autoComplete="address-level2" onChange={(e) => setCity(e.target.value)} />
-            </label>
+            {books && <Delivery locale={locale} asked={asked} />}
             <label className="block">
               <span className="mb-1 block">
                 {d.note} <span className="text-soft">({d.optional})</span>
               </span>
-              <textarea className="field" rows={2} value={note} maxLength={400} onChange={(e) => setNote(e.target.value)} />
+              <textarea className="field" rows={2} value={to.note} maxLength={400} onChange={(e) => delivery.set({ ...to, note: e.target.value })} />
             </label>
-            <p className="mb-3 mt-5 text-soft">{d.confirms}</p>
+            <p className="mb-3 mt-5 text-soft">
+              {books && `${d.detailsUse} `}
+              {d.confirms}
+            </p>
             <div className="grid gap-2.5">
-              <a className="btn" href={whatsappLink(number, message)} target="_blank" rel="noopener" data-send="whatsapp">
+              <a className="btn" href={whatsappLink(number, message)} target="_blank" rel="noopener" onClick={ready} data-send="whatsapp">
                 <WhatsApp />
                 {d.sendWhatsApp}
               </a>

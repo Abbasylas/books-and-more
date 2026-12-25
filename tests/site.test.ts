@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { readPhone } from "../lib/phone.ts";
 import { orderMessage, whatsappLink } from "../lib/message.ts";
 import { buildIndex, find, fold } from "../lib/search.ts";
 import type { Book } from "../lib/types.ts";
@@ -43,16 +44,37 @@ test("the order reads properly in the chat", () => {
       { id: "d", title: "Piranesi & other things? 100%", wanted: true },
     ],
     "en",
-    "Tripoli",
-    " Call after 5 ",
+    { phone: "03 123 456", city: "Tripoli", address: "Azmi Street, Noura building, 4th floor", pin: { lat: 34.43670712, lng: 35.83443, within: 12 }, note: " Call after 5 " },
   );
   assert.equal(
     text,
-    "Hello! I'd like to order:\n1. The Midnight Library, Matt Haig\n2. Dune, Frank Herbert\n3. قوة العادات، تشارلز دويج\nCould you also find: Piranesi & other things? 100%\nCity: Tripoli\nNote: Call after 5",
+    "Hello! I'd like to order:\n1. The Midnight Library, Matt Haig\n2. Dune, Frank Herbert\n3. قوة العادات، تشارلز دويج\nCould you also find: Piranesi & other things? 100%\n\nPhone: +961 3 123 456\nCity or area: Tripoli\nAddress: Azmi Street, Noura building, 4th floor\nExact location (within 12 m):\nhttps://www.google.com/maps/search/?api=1&query=34.436707,35.834430\nNote: Call after 5",
   );
   const link = new URL(whatsappLink("96181129548", text));
   assert.equal(link.pathname, "/96181129548");
   assert.equal(link.searchParams.get("text"), text);
+});
+
+test("only asking for a book sends no address", () => {
+  assert.equal(orderMessage([{ id: "w", title: "Piranesi", wanted: true }], "en", { phone: "70123456", city: "Tyre" }), "Hello! Could you find: Piranesi");
+});
+
+test("phone numbers are read as people write them", () => {
+  for (const [typed, full] of [
+    ["70 123 456", "+961 70 123 456"],
+    ["03/123456", "+961 3 123 456"],
+    ["3123456", "+961 3 123 456"],
+    ["01-345 678", "+961 1 345 678"],
+    ["+961 81 129 548", "+961 81 129 548"],
+    ["0096181129548", "+961 81 129 548"],
+    ["96181129548", "+961 81 129 548"],
+    ["+961 03 123 456", "+961 3 123 456"],
+    ["٧٠١٢٣٤٥٦", "+961 70 123 456"],
+    ["+33 6 12 34 56 78", "+33612345678"],
+    ["+1 (415) 555-0100", "+14155550100"],
+  ])
+    assert.equal(readPhone(typed), full, typed);
+  for (const typed of ["", "70 123", "hello", "0612345678", "+961 70 123", "+961 70 123 4567", "+12", "70 123 456 789"]) assert.equal(readPhone(typed), null, typed);
 });
 
 test("covers match on title and surname, or not at all", () => {

@@ -5,6 +5,9 @@
   --color-ink: #0f1012;
   --color-soft: #5b6067;
   --color-line: #dcdfe3;
+  /* Something to correct, and something found. Only ever in the order. */
+  --color-wrong: #b3151b;
+  --color-found: #9be8b0;
   --color-paper: #ffffff;
 
   --font-*: initial;
@@ -1811,6 +1814,78 @@ html[data-covered] {
 }
 .item-t strong:lang(ar) {
   line-height: 1.2;
+}
+
+/* Who to call and where to go. */
+.delivery {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin-bottom: 18px;
+}
+.delivery legend {
+  margin-bottom: 14px;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+}
+.delivery label {
+  display: block;
+  margin-bottom: 4px;
+}
+.delivery textarea,
+.delivery input {
+  scroll-margin-block: 90px;
+}
+[dir="rtl"] .delivery input[type="tel"] {
+  text-align: right;
+}
+.delivery .field[aria-invalid] {
+  box-shadow: inset 0 0 0 3px var(--color-wrong);
+}
+.hint {
+  margin-top: 5px;
+  color: var(--color-soft);
+  font-size: 16px;
+  line-height: 1.3;
+}
+.hint-wrong {
+  color: var(--color-wrong);
+  font-weight: 700;
+}
+.spot .btn {
+  width: 100%;
+}
+.spot-on {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 4px 14px 14px;
+  border-radius: 14px;
+  background: var(--color-found);
+}
+.spot-on:dir(rtl) {
+  padding: 14px 14px 14px 4px;
+}
+.spot-on > svg {
+  flex: none;
+  margin-top: 1px;
+}
+.spot-on p {
+  display: grid;
+  flex: 1;
+  justify-items: start;
+  gap: 2px;
+}
+.spot-on strong {
+  font-size: 20px;
+  font-weight: 900;
+}
+.spot-on a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: -10px;
 }
 
 /* ----------------------------------------------------------------- search */
