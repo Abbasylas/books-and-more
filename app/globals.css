@@ -346,8 +346,8 @@
 /* -------------------------------------------------------- books on a shelf */
 
 /*
- * One book: a bay in the book's own colour, the board it stands on, and a
- * bordered label under the board that says what it is.
+ * One book: a single card in the book's own colour, holding the cover and the
+ * words that say what it is.
  */
 .bk {
   position: relative;
@@ -366,18 +366,16 @@
   height: 100%;
 }
 .bay {
-  position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  height: calc(112cqw + 24px + var(--board));
-  padding-bottom: var(--board);
+  height: calc(112cqw + 24px);
 }
 .g {
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: 16px 16px 0 0;
+  border-radius: 18px;
   background: var(--g);
   transform-origin: 0 0;
 }
@@ -386,11 +384,7 @@
   flex: 1;
   flex-direction: column;
   gap: 4px;
-  padding: 12px 12px 11px;
-  border: 2px solid color-mix(in oklab, var(--g), var(--color-ink) 30%);
-  border-top: 0;
-  border-radius: 0 0 14px 14px;
-  background: var(--color-paper);
+  padding: 16px 12px 14px;
 }
 .plate-t {
   display: -webkit-box;
@@ -421,14 +415,14 @@ html[dir="rtl"] .plate > * {
   display: none;
 }
 .card:focus-visible {
-  border-radius: 16px;
+  border-radius: 18px;
   outline-offset: 2px;
 }
 .plus {
   position: absolute;
   z-index: 1;
-  top: -4px;
-  inset-inline-end: -4px;
+  top: 0;
+  inset-inline-end: 0;
   display: grid;
   place-items: center;
   width: 44px;
@@ -471,15 +465,6 @@ html[dir="rtl"] .plate > * {
   padding: 8px var(--gutter) 40px;
   overflow-x: clip;
 }
-/* Every board runs on past both edges of the page, so a row reads as one shelf. */
-.books .bay::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  inset-inline: -100vw;
-  height: var(--board);
-  background: var(--color-ink);
-}
 @media (min-width: 640px) {
   .books {
     --cols: 4;
@@ -494,7 +479,7 @@ html[dir="rtl"] .plate > * {
     row-gap: 56px;
   }
   .plate {
-    padding: 14px 16px 13px;
+    padding: 18px 16px 16px;
   }
   .plate-t {
     font-size: 21px;
@@ -517,7 +502,7 @@ html[dir="rtl"] .plate > * {
   }
 }
 
-/* A row that slides. The board stays still and the books move along it. */
+/* A row of cards that slides. */
 .rail {
   position: relative;
 }
@@ -536,17 +521,13 @@ html[dir="rtl"] .plate > * {
   gap: clamp(12px, 1.4vw, 22px);
   padding: 4px var(--pad) var(--pad);
   scroll-padding-inline: var(--pad);
-  background: linear-gradient(var(--color-ink), var(--color-ink)) 0 calc(var(--tw) * 1.12 + 28px) / 100% var(--board) no-repeat;
 }
 .rail .bk {
   width: var(--tw);
 }
-/* The panel already is the colour. */
+/* A card can be the same colour as the panel behind it, so it keeps a light edge there. */
 .rail .g {
-  display: none;
-}
-.rail .plate {
-  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.55);
 }
 
 /* The same books as a list: one wide card each, with room for what it is about. */
@@ -554,9 +535,6 @@ html[dir="rtl"] .plate > * {
   --cols: 1;
   row-gap: 40px;
   padding-top: 30px;
-  .bay::after {
-    display: none;
-  }
   .card {
     --oh: 172px;
     display: grid;
@@ -567,13 +545,9 @@ html[dir="rtl"] .plate > * {
     padding-inline: 16px 12px;
   }
   .bay {
-    position: static;
     height: auto;
     padding: 0 0 14px;
     margin-top: -20px;
-  }
-  .g {
-    border-radius: 18px;
   }
   .card [data-o] {
     --turn: 14deg;
@@ -582,8 +556,6 @@ html[dir="rtl"] .plate > * {
     align-self: stretch;
     gap: 3px;
     padding: 15px 0 15px;
-    border: 0;
-    background: none;
   }
   .plate-t {
     font-size: 25px;
@@ -799,7 +771,6 @@ html[data-moving] [data-o] {
   height: 100%;
   padding: 15px 14px 0;
   border-radius: 18px;
-  border-bottom: var(--board) solid var(--color-ink);
   background: var(--g);
   overflow: hidden;
 }
