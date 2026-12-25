@@ -33,7 +33,7 @@ export function Stage({ books, locale, label }: { books: Book[]; locale: Locale;
       const pos = Math.max(0, Math.min(books.length - 1, el.scrollLeft / slot));
       const n = Math.floor(pos);
       const part = pos - n;
-      const flood = part < 0.002 || !books[n + 1] ? books[n].g : `color-mix(in oklch, ${books[n].g} ${((1 - part) * 100).toFixed(1)}%, ${books[n + 1].g})`;
+      const flood = part < 0.002 || !books[n + 1] ? books[n].g : `color-mix(in oklab, ${books[n].g} ${((1 - part) * 100).toFixed(1)}%, ${books[n + 1].g})`;
       stage.style.setProperty("--flood", flood);
       for (let i = Math.max(0, n - 2); i < Math.min(items.length, n + 5); i++) items[i].style.setProperty("--off", ((i - pos) * flip).toFixed(3));
       const near = Math.round(pos);
