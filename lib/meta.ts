@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { byId, shelves } from "./books";
+import { dict, href } from "./i18n";
+import { NAME, SITE_URL } from "./shop";
+import type { Locale } from "./types";
+
+function page(locale: Locale, path: string, title: string, description: string, image: string): Metadata {
+  const url = href(locale, path);
+  return {
+    title,
+    description,
+    alternates: { canonical: url, languages: { en: href("en", path), ar: href("ar", path), "x-default": href("en", path) } },
+    openGraph: { title, description, url, siteName: NAME, locale: locale === "ar" ? "ar_LB" : "en_US", type: "website", images: [{ url: image, width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image" },
+  };
+}
+
+export const baseMeta: Metadata = { metadataBase: new URL(SITE_URL), applicationName: NAME };
+
+export const homeMeta = (l: Locale) => page(l, "/", dict(l).metaTitle, dict(l).metaDescription, "/og/home.jpg");
+export const orderMeta = (l: Locale) => page(l, "/how-to-order", `${dict(l).orderTitle}${dict(l).comma}${NAME}`, dict(l).orderSteps.slice(0, 2).join(" "), "/og/home.jpg");
+
+export function shelfMeta(l: Locale, id: string) {
+  const s = shelves.find((x) => x.id === id)!;
+  return page(l, `/shelf/${id}`, `${s.name[l]}${dict(l).comma}${NAME}`, dict(l).shelfMeta(s.name[l], dict(l).books(s.withoutMature)), "/og/home.jpg");
+}
+
+export function bookMeta(l: Locale, id: string): Metadata {
+  const b = byId.get(id)!;
+  const title = b.a ? dict(l).bookBy(b.t, b.a) : b.t;
+  return { ...page(l, `/book/${id}`, title, dict(l).bookMeta(b.t, b.a), `/og/${id}.jpg`), ...(b.m && { robots: { index: false } }) };
+}

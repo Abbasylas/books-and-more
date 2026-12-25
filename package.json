@@ -1,0 +1,41 @@
+{
+  "name": "books-and-more",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "catalogue": "node scripts/build-catalogue.mjs",
+    "covers": "node scripts/resolve-covers.mjs",
+    "og": "node scripts/build-og.mjs",
+    "predev": "npm run catalogue",
+    "dev": "next dev",
+    "prebuild": "npm run catalogue && npm run og",
+    "build": "next build",
+    "start": "serve out",
+    "lint": "eslint --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "minisearch": "^7.3.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "fontkit": "^3.1.1",
+    "serve": "^14.2.8",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

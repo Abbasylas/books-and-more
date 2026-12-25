@@ -1,0 +1,76 @@
+// Text measuring for the build scripts. Every title is fitted here, once, so
+// the browser never has to measure or shift anything.
+import { fileURLToPath } from "node:url";
+import * as fontkit from "fontkit";
+
+const at = (f) => fontkit.openSync(fileURLToPath(new URL(`./fonts/${f}.ttf`, import.meta.url)));
+const FACES = {
+  black: [at("zain-latin-900"), at("zain-arabic-900")],
+  bold: [at("zain-latin-700"), at("zain-arabic-700")],
+};
+const cache = new Map();
+
+/** Width of a string in em. */
+export function width(text, face = "black") {
+  const key = face + text;
+  if (cache.has(key)) return cache.get(key);
+  const fonts = FACES[face];
+  let total = 0;
+  let run = "";
+  let font = fonts[0];
+  const flush = () => {
+    if (run) total += font.layout(run).advanceWidth / font.unitsPerEm;
+    run = "";
+  };
+  for (const ch of text) {
+    const cp = ch.codePointAt(0);
+    const next = ch === " " ? font : (fonts.find((f) => f.hasGlyphForCodePoint(cp)) ?? fonts[0]);
+    if (next !== font) {
+      flush();
+      font = next;
+    }
+    run += ch;
+  }
+  flush();
+  cache.set(key, total);
+  return total;
+}
+
+/** Best way to break a title over exactly n lines, by even width. */
+function breakLines(text, n) {
+  const words = text.split(" ");
+  if (n === 1) return [text];
+  if (words.length < n) return null;
+  let best = null;
+  const walk = (start, left, lines) => {
+    if (left === 1) {
+      const all = [...lines, words.slice(start).join(" ")];
+      const w = Math.max(...all.map((l) => width(l)));
+      if (!best || w < best.w - 1e-6) best = { w, all };
+      return;
+    }
+    for (let i = start + 1; i <= words.length - left + 1; i++) walk(i, left - 1, [...lines, words.slice(start, i).join(" ")]);
+  };
+  walk(0, n, []);
+  return best.all;
+}
+
+/** Height of the first line and of each further line, in em. */
+export const LEADING = { ltr: [0.78, 0.82], rtl: [1, 1] };
+
+/** Largest setting of `text` inside length by depth, cut with an ellipsis below the floor. */
+export function fit(text, length, depth, { rtl = false, max = 60, maxLines = 3, floor = 0, earn = 1.12 } = {}) {
+  const [one, more] = LEADING[rtl ? "rtl" : "ltr"];
+  let best = null;
+  for (let n = 1; n <= maxLines; n++) {
+    const lines = breakLines(text, n);
+    if (!lines) break;
+    const size = Math.min(max, length / Math.max(...lines.map((l) => width(l))), depth / (one + more * (n - 1)));
+    // Another line has to earn its place.
+    if (!best || size > best.size * earn) best = { size, lines };
+  }
+  if (best.size >= floor) return { size: Math.floor(best.size * 10) / 10, lines: best.lines };
+  const words = text.split(" ");
+  while (words.length > 1 && width(`${words.join(" ")}…`) * floor > length) words.pop();
+  return { size: floor, lines: [`${words.join(" ")}…`], cut: true };
+}

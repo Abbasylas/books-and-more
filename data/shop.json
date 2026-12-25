@@ -1,0 +1,47 @@
+{
+ "name": {
+  "en": "Books And More",
+  "ar": null
+ },
+ "instagramDisplayName": "Books And More LB Bookshop Backup",
+ "instagram": {
+  "handle": "booksandmore_backup",
+  "url": "https://www.instagram.com/booksandmore_backup/",
+  "dm": "https://ig.me/m/booksandmore_backup"
+ },
+ "whatsapp": {
+  "display": "+961 81 129 548",
+  "e164": "96181129548",
+  "confirmed": false,
+  "note": "Shown on three posters. One older slide shows 81 129 549 instead."
+ },
+ "since": 2020,
+ "country": "Lebanon",
+ "facts": [
+  "Orders are taken by Instagram DM or WhatsApp",
+  "Delivery across Lebanon",
+  "Cash on delivery across Lebanon",
+  "Ships worldwide",
+  "All genres and all languages, university textbooks included",
+  "If a book is not posted, the shop will look for it on request"
+ ],
+ "shopTagline": "Because every story deserves a place on your shelf",
+ "unknown": [
+  "street address or whether there is a physical shop",
+  "opening hours",
+  "delivery fee and delivery time",
+  "regular prices",
+  "current stock",
+  "return policy",
+  "owner name",
+  "official Arabic spelling of the shop name"
+ ],
+ "snapshot": {
+  "takenOn": "2026-12-24",
+  "followers": 1451,
+  "posts": 140,
+  "postsRead": 100,
+  "from": "2026-06-24",
+  "to": "2026-12-24"
+ }
+}

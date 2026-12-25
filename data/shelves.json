@@ -1,0 +1,176 @@
+{
+ "shelves": [
+  {
+   "id": "fiction",
+   "name": {
+    "en": "Fiction",
+    "ar": "روايات"
+   },
+   "count": 75,
+   "withoutMature": 75
+  },
+  {
+   "id": "classics",
+   "name": {
+    "en": "Classics",
+    "ar": "كلاسيكيات"
+   },
+   "count": 28,
+   "withoutMature": 28
+  },
+  {
+   "id": "thriller",
+   "name": {
+    "en": "Crime & Thrillers",
+    "ar": "جريمة وتشويق"
+   },
+   "count": 42,
+   "withoutMature": 41
+  },
+  {
+   "id": "fantasy",
+   "name": {
+    "en": "Fantasy & Sci-Fi",
+    "ar": "فانتازيا وخيال علمي"
+   },
+   "count": 59,
+   "withoutMature": 51
+  },
+  {
+   "id": "horror",
+   "name": {
+    "en": "Horror & Gothic",
+    "ar": "رعب"
+   },
+   "count": 22,
+   "withoutMature": 21
+  },
+  {
+   "id": "romance",
+   "name": {
+    "en": "Romance",
+    "ar": "رومانسية"
+   },
+   "count": 129,
+   "withoutMature": 77
+  },
+  {
+   "id": "mind",
+   "name": {
+    "en": "Psychology & Self-Growth",
+    "ar": "علم النفس وتطوير الذات"
+   },
+   "count": 120,
+   "withoutMature": 120
+  },
+  {
+   "id": "philosophy",
+   "name": {
+    "en": "Philosophy",
+    "ar": "فلسفة"
+   },
+   "count": 29,
+   "withoutMature": 29
+  },
+  {
+   "id": "business",
+   "name": {
+    "en": "Business & Money",
+    "ar": "أعمال ومال"
+   },
+   "count": 118,
+   "withoutMature": 118
+  },
+  {
+   "id": "science",
+   "name": {
+    "en": "Science",
+    "ar": "علوم"
+   },
+   "count": 16,
+   "withoutMature": 16
+  },
+  {
+   "id": "lives",
+   "name": {
+    "en": "Memoir, History & Society",
+    "ar": "سير وتاريخ ومجتمع"
+   },
+   "count": 37,
+   "withoutMature": 37
+  },
+  {
+   "id": "health",
+   "name": {
+    "en": "Health & Family",
+    "ar": "صحة وعائلة"
+   },
+   "count": 18,
+   "withoutMature": 18
+  },
+  {
+   "id": "spirit",
+   "name": {
+    "en": "Faith & Spirituality",
+    "ar": "إيمان وروحانيات"
+   },
+   "count": 36,
+   "withoutMature": 36
+  },
+  {
+   "id": "kids",
+   "name": {
+    "en": "Children & Young Readers",
+    "ar": "أطفال وناشئة"
+   },
+   "count": 26,
+   "withoutMature": 26
+  },
+  {
+   "id": "university",
+   "name": {
+    "en": "University & Skills",
+    "ar": "كتب جامعية ومهارات"
+   },
+   "count": 17,
+   "withoutMature": 17
+  }
+ ],
+ "languages": [
+  {
+   "code": "en",
+   "count": 709,
+   "name": "English"
+  },
+  {
+   "code": "ar",
+   "count": 26,
+   "name": "العربية"
+  },
+  {
+   "code": "fr",
+   "count": 26,
+   "name": "Français"
+  },
+  {
+   "code": "pt",
+   "count": 8,
+   "name": "Português"
+  },
+  {
+   "code": "es",
+   "count": 1,
+   "name": "Español"
+  },
+  {
+   "code": "ja",
+   "count": 1,
+   "name": "日本語"
+  },
+  {
+   "code": "ru",
+   "count": 1,
+   "name": "Русский"
+  }
+ ]
+}
