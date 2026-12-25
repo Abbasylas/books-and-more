@@ -493,12 +493,53 @@ html[dir="rtl"] .plate > * {
     --cols: 6;
   }
 }
+/*
+ * Every book on a card stands a little turned, like the ones on the first screen,
+ * and turns to face you as it is scrolled into place: up the page in a grid or a
+ * list, along the row in a row. Without scroll timelines it stays at rest.
+ */
+.card [data-o] {
+  --turn: 18deg;
+}
+@supports (animation-timeline: view()) {
+  .books .card [data-o] {
+    animation: settle linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 55%;
+  }
+  .rail .card [data-o] {
+    animation: pass linear both;
+    animation-timeline: view(inline);
+    animation-range: cover;
+  }
+}
+@keyframes settle {
+  from {
+    --turn: 56deg;
+  }
+  to {
+    --turn: 18deg;
+  }
+}
+@keyframes pass {
+  0% {
+    --turn: 56deg;
+  }
+  30%,
+  65% {
+    --turn: 18deg;
+  }
+  100% {
+    --turn: -20deg;
+  }
+}
 @media (hover: hover) {
   .card [data-o] {
     transition: --turn 320ms var(--ease);
   }
-  .bk:hover .card [data-o] {
-    --turn: 24deg;
+  #site .bk:hover .card [data-o] {
+    animation: none;
+    --turn: 34deg;
   }
 }
 
@@ -548,9 +589,6 @@ html[dir="rtl"] .plate > * {
     height: auto;
     padding: 0 0 14px;
     margin-top: -20px;
-  }
-  .card [data-o] {
-    --turn: 14deg;
   }
   .plate {
     align-self: stretch;
@@ -634,12 +672,6 @@ html[dir="ltr"][data-view="list"] #site .books .plate-t {
 html[dir="rtl"][data-view="list"] #site .books .plate-t {
   padding-left: 40px;
 }
-@media (hover: hover) {
-  [data-view="list"] #site .books .bk:hover [data-o] {
-    --turn: 32deg;
-  }
-}
-
 html[data-moving] [data-o] {
   transition: none !important;
 }
@@ -1037,29 +1069,15 @@ html[data-moving] [data-o] {
 }
 
 .say {
-  margin: clamp(48px, 6vw, 100px) var(--gutter) 0;
+  max-width: 24ch;
+  margin: clamp(28px, 4vw, 56px) var(--gutter) 0;
+  font-size: clamp(26px, 3.4vw, 46px);
   font-weight: 900;
-  line-height: 0.82;
-  letter-spacing: 0;
-  white-space: nowrap;
-  container-type: inline-size;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 .say:lang(ar) {
-  line-height: 1;
-}
-.say .ln {
-  --k: 1cqw;
-}
-.say-wide {
-  display: none;
-}
-@media (min-width: 700px) {
-  .say-narrow {
-    display: none;
-  }
-  .say-wide {
-    display: block;
-  }
+  line-height: 1.35;
 }
 
 /* --------------------------------------------------- one book, full screen */

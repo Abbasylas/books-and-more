@@ -5,7 +5,6 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { contrast, coverHue, far, fromOklch, ground, INK, mix, PAPER, readable, textOn } from "./colour.mjs";
 import { fit, poster, width } from "./type.mjs";
-import { dict } from "../lib/i18n.ts";
 
 const json = async (f) => JSON.parse(await readFile(new URL(`../data/${f}`, import.meta.url), "utf8"));
 const raw = await json("books.json");
@@ -189,13 +188,6 @@ for (const lang of ["en", "ar"]) {
   if (none.length) throw new Error(`No ${lang} description for ${none.join(", ")}`);
   await writeFile(new URL(`../public/data/about-${lang}.json`, import.meta.url), JSON.stringify(lines));
 }
-// The line under the first screen, set once for phones and once for wide windows.
-const say = (locale) => ({
-  narrow: poster(dict(locale).tagline, { rtl: locale === "ar", target: 0.95 }),
-  wide: poster(dict(locale).tagline, { rtl: locale === "ar", target: 0.24 }),
-});
-await writeFile(new URL("../data/say.json", import.meta.url), JSON.stringify({ en: say("en"), ar: say("ar") }, null, 1));
-
 const low = (f) => Math.min(...out.map(f)).toFixed(2);
 console.log(`${out.length} books, ${out.filter((b) => b.p || b.o).length} with a cover picture`);
 console.log(`Smallest spine type ${low((b) => b.f[0])}. Lowest contrast: spines ${low((b) => Math.min(contrast(b.k[0], b.k[1]), contrast(b.k[2], b.k[3])))}, grounds ${low((b) => contrast(b.g, INK))}`);

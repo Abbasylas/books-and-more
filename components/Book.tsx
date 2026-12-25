@@ -91,7 +91,7 @@ export function Tile({ book, locale, eager }: { book: Book; locale: Locale; eage
       <a href={href(locale, `/book/${book.i}`)} data-b={book.i} className="card">
         <span className="bay">
           <i className="g" />
-          <Thing book={book} eager={eager} />
+          <Thing book={book} eager={eager} solid />
         </span>
         <span className="plate">
           <span className="plate-t" {...own}>

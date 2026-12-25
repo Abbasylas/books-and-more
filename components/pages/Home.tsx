@@ -1,6 +1,5 @@
 import Link from "next/link";
 import front from "@/data/front.json";
-import say from "@/data/say.json";
 import { byId, calm, inTheme, pick, shelves, themes, told } from "@/lib/books";
 import { openingScript } from "@/lib/boot";
 import { dict, href } from "@/lib/i18n";
@@ -10,7 +9,6 @@ import { CategoryGrid } from "../CategoryGrid";
 import { Arrow } from "../icons";
 import { Panel } from "../Panel";
 import { Stage } from "../Stage";
-import { Lines } from "../Title";
 
 // The front of the shop keeps its language clean.
 const polite = (b: Book) => calm(b) && !/\*|bullshit/i.test(b.t);
@@ -25,11 +23,7 @@ export function Home({ locale }: { locale: Locale }) {
       <script dangerouslySetInnerHTML={{ __html: openingScript }} />
       <h1 className="sr-only">{d.metaTitle}</h1>
       <Stage books={told(first, locale)} locale={locale} label={d.latest} />
-      {(["narrow", "wide"] as const).map((size) => (
-        <p key={size} className={`say say-${size}`}>
-          <Lines height={say[locale][size].height} lines={say[locale][size].lines as [string, number][]} />
-        </p>
-      ))}
+      <p className="say">{d.tagline}</p>
       <section className="part">
         <div className="part-top">
           <h2>{d.browse}</h2>
