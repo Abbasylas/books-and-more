@@ -3,7 +3,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { contrast, coverHue, far, fromOklch, ground, INK, mix, PAPER, readable, textOn } from "./colour.mjs";
+import { contrast, coverHue, far, fromOklch, INK, mix, PAPER, readable, textOn } from "./colour.mjs";
 import { fit, poster, width } from "./type.mjs";
 
 const json = async (f) => JSON.parse(await readFile(new URL(`../data/${f}`, import.meta.url), "utf8"));
@@ -13,11 +13,29 @@ const themes = (await json("themes.json")).themes;
 const about = await json("about.json");
 const covers = existsSync(new URL("../data/covers.json", import.meta.url)) ? await json("covers.json") : {};
 
-/** The hue of each shelf, for its page and for books that bring no colour of their own. */
+/** The hue of each shelf, for covers we set for books that bring no colour of their own. */
 const HUE = {
   fiction: 65, classics: 150, thriller: 25, fantasy: 290, horror: 40, romance: 0, mind: 230, philosophy: 110,
   business: 90, science: 200, lives: 50, health: 135, spirit: 260, kids: 95, university: 175,
 };
+
+/*
+ * The palette: one flat colour for each category, and it is the only ground a
+ * book ever stands on. The two that sit side by side in a two-column list are
+ * opposites, or close to it, in hue or in lightness. All of them carry black type.
+ */
+const PALETTE = {
+  fiction: "#f7941d", classics: "#2fb673",
+  thriller: "#ff7a7f", fantasy: "#a58bff",
+  horror: "#e283dc", romance: "#ffb8d2",
+  mind: "#45bdf5", philosophy: "#c3d53a",
+  business: "#ffd60a", science: "#22d3c0",
+  lives: "#c8986a", health: "#c6f1ab",
+  spirit: "#c3d6ff", kids: "#ffcba4",
+  university: "#aeb8c6",
+};
+/** A collection that cuts across the categories borrows one of the same colours. */
+const THEME = { arabic: "classics", autumn: "fiction", witches: "fantasy", vampires: "thriller", french: "mind" };
 
 /* ---------- chance, but the same every time ---------- */
 const hash = (s) => {
@@ -118,7 +136,7 @@ for (const b of raw) {
   const plate = b.coverQuality === "clean" ? 1 : b.coverQuality === "rough edges" ? 2 : 0;
   const shelfHue = HUE[b.shelf];
   const hue = plate ? await coverHue(fileURLToPath(new URL(`../public/covers/${b.id}.webp`, import.meta.url))) : (shelfHue + 360 + Math.round((dice(`${key ?? b.id}hue`)() - 0.5) * 130)) % 360;
-  const g = ground(hue ?? shelfHue);
+  const g = PALETTE[b.shelf];
   let back;
   let accent;
   if (b.spine) {
@@ -176,7 +194,7 @@ out.sort(
 );
 
 await mkdir(new URL("../public/data/", import.meta.url), { recursive: true });
-await writeFile(new URL("../data/grounds.json", import.meta.url), JSON.stringify(Object.fromEntries([...shelves.map((s) => [s, ground(HUE[s])]), ...themes.map((t) => [t.id, ground(t.hue)])]), null, 1));
+await writeFile(new URL("../data/grounds.json", import.meta.url), JSON.stringify({ ...PALETTE, ...Object.fromEntries(themes.map((t) => [t.id, PALETTE[THEME[t.id]]])) }, null, 1));
 const text = JSON.stringify(out);
 await writeFile(new URL("../data/catalogue.json", import.meta.url), text);
 await writeFile(new URL("../public/data/catalogue.json", import.meta.url), text);
