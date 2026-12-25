@@ -20,19 +20,19 @@ const HUE = {
 };
 
 /*
- * The palette: one flat colour for each category, and it is the only ground a
+ * The palette: one soft pastel for each category, and it is the only ground a
  * book ever stands on. The two that sit side by side in a two-column list are
  * opposites, or close to it, in hue or in lightness. All of them carry black type.
  */
 const PALETTE = {
-  fiction: "#f7941d", classics: "#2fb673",
-  thriller: "#ff7a7f", fantasy: "#a58bff",
-  horror: "#e283dc", romance: "#ffb8d2",
-  mind: "#45bdf5", philosophy: "#c3d53a",
-  business: "#ffd60a", science: "#22d3c0",
-  lives: "#c8986a", health: "#c6f1ab",
-  spirit: "#c3d6ff", kids: "#ffcba4",
-  university: "#aeb8c6",
+  fiction: "#f3dcc4", classics: "#cbd8bc",
+  thriller: "#efc4bf", fantasy: "#d8cfeb",
+  horror: "#dcc3d6", romance: "#f6d8dd",
+  mind: "#c6d9e8", philosophy: "#e3e3c2",
+  business: "#f1e3b4", science: "#c3e0da",
+  lives: "#ddcdbb", health: "#c4ddc8",
+  spirit: "#c9d0ec", kids: "#f2cdb8",
+  university: "#d5d8da",
 };
 /** A collection that cuts across the categories borrows one of the same colours. */
 const THEME = { arabic: "classics", autumn: "fiction", witches: "fantasy", vampires: "thriller", french: "mind" };

@@ -63,4 +63,4 @@ A cover needs two files: `public/covers/<id>.webp`, 360 by 540, and the same in 
 | `app/globals.css` | All the styling |
 | `DESIGN.md` | Why it looks like this |
 
-The typeface is Zain, under the Open Font License. The licence is in `app/fonts/`.
+The typefaces are EB Garamond and Amiri, under the Open Font License. The licences are in `app/fonts/`.

@@ -1,7 +1,7 @@
 // Colour for the build: reading a cover, and making a flat ground for it.
 import sharp from "sharp";
 
-export const INK = "#0f1012";
+export const INK = "#24221f";
 export const PAPER = "#ffffff";
 
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));

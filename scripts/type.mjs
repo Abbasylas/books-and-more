@@ -5,8 +5,8 @@ import * as fontkit from "fontkit";
 
 const at = (f) => fontkit.openSync(fileURLToPath(new URL(`./fonts/${f}.ttf`, import.meta.url)));
 const FACES = {
-  black: [at("zain-latin-900"), at("zain-arabic-900")],
-  bold: [at("zain-latin-700"), at("zain-arabic-700")],
+  black: [at("eb-garamond-latin-500"), at("amiri-arabic-700")],
+  bold: [at("eb-garamond-latin-600"), at("amiri-arabic-700")],
 };
 const cache = new Map();
 
@@ -19,7 +19,8 @@ export function width(text, face = "black") {
   let run = "";
   let font = fonts[0];
   const flush = () => {
-    if (run) total += font.layout(run).advanceWidth / font.unitsPerEm;
+    // The Arabic face is shown a little larger (app/fonts.ts), so it is measured that way.
+    if (run) total += (font.layout(run).advanceWidth / font.unitsPerEm) * (font === fonts[1] ? 1.12 : 1);
     run = "";
   };
   for (const ch of text) {
@@ -56,7 +57,7 @@ function breakLines(text, n) {
 }
 
 /** Height of the first line and of each further line, in em. */
-export const LEADING = { ltr: [0.78, 0.82], rtl: [1, 1] };
+export const LEADING = { ltr: [0.92, 0.98], rtl: [1.3, 1.3] };
 
 /** Largest setting of `text` inside length by depth, cut with an ellipsis below the floor. */
 export function fit(text, length, depth, { rtl = false, max = 60, maxLines = 3, floor = 0, earn = 1.12 } = {}) {
@@ -79,8 +80,8 @@ export function fit(text, length, depth, { rtl = false, max = 60, maxLines = 3, 
  * A title set like a poster: every line is as wide as the box, so each has its
  * own size. Sizes are in hundredths of the box width, and so is `height`.
  */
-export function poster(text, { rtl = false, target = 0.68, max = 46 } = {}) {
-  const lead = rtl ? 1 : 0.82;
+export function poster(text, { rtl = false, target = 0.68, max = 32 } = {}) {
+  const lead = rtl ? 1.3 : 0.98;
   const words = text.split(" ");
   let best = null;
   const weigh = (lines) => {

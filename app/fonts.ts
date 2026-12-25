@@ -1,12 +1,13 @@
 import localFont from "next/font/local";
 
-// One family for both scripts. Zain is drawn as a pair, so Arabic titles stand
-// as tall and as black as English ones. Fallback metrics are set in globals.css.
+// A book face for each script: EB Garamond, and Amiri for Arabic. Weight 900 in
+// the styles is a heading, and is set in a medium cut so it stays light.
+// Fallback metrics are set in globals.css.
 const latin = localFont({
   src: [
-    { path: "./fonts/zain-latin-400.woff2", weight: "400" },
-    { path: "./fonts/zain-latin-700.woff2", weight: "700" },
-    { path: "./fonts/zain-latin-900.woff2", weight: "900" },
+    { path: "./fonts/eb-garamond-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/eb-garamond-latin-600-normal.woff2", weight: "600 700" },
+    { path: "./fonts/eb-garamond-latin-500-normal.woff2", weight: "800 900" },
   ],
   variable: "--f-latin",
   display: "swap",
@@ -15,15 +16,14 @@ const latin = localFont({
 });
 const arabic = localFont({
   src: [
-    { path: "./fonts/zain-arabic-400.woff2", weight: "400" },
-    { path: "./fonts/zain-arabic-700.woff2", weight: "700" },
-    { path: "./fonts/zain-arabic-900.woff2", weight: "900" },
+    { path: "./fonts/amiri-arabic-400-normal.woff2", weight: "400" },
+    { path: "./fonts/amiri-arabic-700-normal.woff2", weight: "600 900" },
   ],
   variable: "--f-arabic",
   display: "swap",
   preload: false,
   adjustFontFallback: false,
-  declarations: [{ prop: "unicode-range", value: "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC" }],
+  declarations: [{ prop: "size-adjust", value: "112%" }, { prop: "unicode-range", value: "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC" }],
 });
 
 export const fonts = `${latin.variable} ${arabic.variable}`;

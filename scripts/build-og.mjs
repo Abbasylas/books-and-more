@@ -11,19 +11,19 @@ const books = JSON.parse(await readFile(at("../data/catalogue.json"), "utf8"));
 const first = JSON.parse(await readFile(at("../data/front.json"), "utf8")).en;
 const font = {
   loadSystemFonts: false,
-  fontFiles: ["zain-latin-700", "zain-latin-900", "zain-arabic-700", "zain-arabic-900"].map((f) => at(`./fonts/${f}.ttf`)),
-  defaultFontFamily: "Zain",
+  fontFiles: ["eb-garamond-latin-500", "eb-garamond-latin-600", "amiri-arabic-700"].map((f) => at(`./fonts/${f}.ttf`)),
+  defaultFontFamily: "EB Garamond",
 };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
-function text(lines, { x, y, size, fill = INK, end, black = true, lead = 0.82 }) {
+function text(lines, { x, y, size, fill = INK, end, black = true, lead = 0.98 }) {
   return lines
     .map((l, n) => {
       // The renderer lays every line out left to right, so closing punctuation
       // is pinned to the word before it.
       const ar = /[\u0600-\u06ff]/.test(l);
       const words = esc(ar ? l.replace(/([،.؟!])$/, "$1\u200f") : l);
-      return `<text x="${x}" y="${(y + n * size * lead).toFixed(1)}" font-family="${black ? "Zain Black" : "Zain"}" font-weight="${black ? 900 : 700}" font-size="${size}" fill="${fill}" text-anchor="${end ? "end" : "start"}">${words}</text>`;
+      return `<text x="${x}" y="${(y + n * size * lead).toFixed(1)}" font-family="${ar ? "Amiri" : "EB Garamond"}" font-weight="${ar ? 700 : black ? 500 : 600}" font-size="${size}" fill="${fill}" text-anchor="${end ? "end" : "start"}">${words}</text>`;
     })
     .join("");
 }
@@ -38,7 +38,7 @@ function set(b, x) {
   const u = H / 200;
   const ar = b.l === "ar";
   const side = ar ? x + W - 13 * u : x + 13 * u;
-  const lead = ar ? 1 : 0.82;
+  const lead = ar ? 1.3 : 0.98;
   const size = b.c[0] * u;
   const tall = (b.c[1].length - 1) * size * lead;
   const shape = [

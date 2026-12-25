@@ -2,24 +2,24 @@
 
 @theme {
   --color-*: initial;
-  --color-ink: #0f1012;
-  --color-soft: #5b6067;
-  --color-line: #dcdfe3;
+  --color-ink: #24221f;
+  --color-soft: #645f58;
+  --color-line: #e3ded6;
   /* Something to correct, and something found. Only ever in the order. */
   --color-wrong: #b3151b;
   --color-found: #9be8b0;
-  --color-paper: #ffffff;
+  --color-paper: #fdfcfa;
 
   --font-*: initial;
-  --font-sans: var(--f-arabic), var(--f-latin), "Zain stand-in", sans-serif;
+  --font-sans: var(--f-arabic), var(--f-latin), "Serif stand-in", serif;
 
   --radius-*: initial;
 }
 
 @font-face {
-  font-family: "Zain stand-in";
-  src: local("Arial"), local("Roboto");
-  size-adjust: 90%;
+  font-family: "Serif stand-in";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 96%;
 }
 
 /* How far a book is turned. One number moves the cover, the spine and the pages. */
@@ -54,7 +54,7 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 18px;
-    line-height: 1.4;
+    line-height: 1.45;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
@@ -77,8 +77,8 @@
   h1,
   h2 {
     font-weight: 900;
-    line-height: 0.86;
-    letter-spacing: -0.022em;
+    line-height: 1;
+    letter-spacing: -0.005em;
     text-wrap: balance;
   }
   :lang(ar) {
@@ -86,7 +86,7 @@
   }
   h1:lang(ar),
   h2:lang(ar) {
-    line-height: 1.05;
+    line-height: 1.3;
   }
   button,
   select {
@@ -216,13 +216,13 @@
   padding: calc(14 * var(--cu)) calc(13 * var(--cu)) calc(12 * var(--cu));
 }
 .set-t {
-  font: 900 calc(var(--cs) * var(--cu)) / 0.82 var(--font-sans);
+  font: 900 calc(var(--cs) * var(--cu)) / 0.98 var(--font-sans);
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 .set:lang(ar) .set-t,
 .set-t:lang(ar) {
-  line-height: 1;
+  line-height: 1.3;
   letter-spacing: 0;
 }
 .set-a {
@@ -300,11 +300,11 @@
   direction: rtl;
 }
 .strip-t {
-  font: 900 calc(var(--fs) * var(--su)) / 0.82 var(--font-sans);
+  font: 900 calc(var(--fs) * var(--su)) / 0.98 var(--font-sans);
   white-space: nowrap;
 }
 .o:lang(ar) .strip-t {
-  line-height: 1;
+  line-height: 1.3;
 }
 .strip-a {
   margin-inline-start: auto;
@@ -375,7 +375,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: 18px;
+  border-radius: 8px;
   background: var(--g);
   transform-origin: 0 0;
 }
@@ -415,7 +415,7 @@ html[dir="rtl"] .plate > * {
   display: none;
 }
 .card:focus-visible {
-  border-radius: 18px;
+  border-radius: 8px;
   outline-offset: 2px;
 }
 .plus {
@@ -435,7 +435,7 @@ html[dir="rtl"] .plate > * {
   inset: 6px;
   border-radius: 50%;
   background: var(--color-paper);
-  box-shadow: 0 0 0 2px var(--color-ink);
+  box-shadow: 0 0 0 1px rgb(36 34 31 / 0.35);
 }
 .plus svg {
   width: 16px;
@@ -568,7 +568,7 @@ html[dir="rtl"] .plate > * {
 }
 /* A card can be the same colour as the panel behind it, so it keeps a light edge there. */
 .rail .g {
-  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.55);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.8);
 }
 
 /* The same books as a list: one wide card each, with room for what it is about. */
@@ -597,7 +597,7 @@ html[dir="rtl"] .plate > * {
   }
   .plate-t {
     font-size: 25px;
-    line-height: 0.96;
+    line-height: 1;
   }
   .plate-t:lang(ar) {
     line-height: 1.15;
@@ -620,7 +620,7 @@ html[dir="rtl"] .plate > * {
     inset-inline-end: 6px;
   }
   .card:focus-visible {
-    border-radius: 18px;
+    border-radius: 8px;
   }
 }
 @media (min-width: 900px) {
@@ -640,7 +640,7 @@ html[dir="rtl"] .plate > * {
       margin-top: -34px;
     }
     .g {
-      border-radius: 24px;
+      border-radius: 8px;
     }
     .plate {
       gap: 6px;
@@ -648,7 +648,7 @@ html[dir="rtl"] .plate > * {
     }
     .plate-t {
       font-size: clamp(30px, 2.7vw, 42px);
-      line-height: 0.92;
+      line-height: 1;
     }
     .plate-t:lang(ar) {
       line-height: 1.12;
@@ -682,7 +682,7 @@ html[data-moving] [data-o] {
 .panel {
   --pad: clamp(16px, 2.6vw, 40px);
   margin: clamp(20px, 2.4vw, 36px) clamp(10px, 1.8vw, 28px) 0;
-  border-radius: clamp(22px, 2.4vw, 36px);
+  border-radius: 6px;
   background: var(--g);
   overflow: clip;
   content-visibility: auto;
@@ -770,7 +770,7 @@ html[data-moving] [data-o] {
   content: counter(step);
   font-size: 58px;
   font-weight: 900;
-  line-height: 0.8;
+  line-height: 1;
 }
 @media (min-width: 900px) {
   .how ol {
@@ -802,14 +802,14 @@ html[data-moving] [data-o] {
   grid-template-rows: auto auto 1fr;
   height: 100%;
   padding: 15px 14px 0;
-  border-radius: 18px;
+  border-radius: 8px;
   background: var(--g);
   overflow: hidden;
 }
 .cat-t {
   font-size: clamp(25px, 2.7vw, 42px);
   font-weight: 900;
-  line-height: 0.92;
+  line-height: 1;
   overflow-wrap: break-word;
 }
 .cat-t:lang(ar) {
@@ -863,7 +863,7 @@ html[data-moving] [data-o] {
   }
   .cat {
     padding: 20px 20px 0;
-    border-radius: 24px;
+    border-radius: 8px;
   }
   .cat small {
     font-size: 18px;
@@ -880,12 +880,12 @@ html[data-moving] [data-o] {
 /* --s is a line's size in hundredths of the box, --k is how big one hundredth is. */
 .big {
   font-weight: 900;
-  line-height: 0.82;
+  line-height: 0.98;
   letter-spacing: 0;
   text-wrap: nowrap;
 }
 .big:lang(ar) {
-  line-height: 1;
+  line-height: 1.3;
 }
 [dir="ltr"] .big {
   text-align: left;
@@ -1265,7 +1265,7 @@ html[data-covered] {
   gap: 10px;
   min-height: 54px;
   padding: 2px 26px 0;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--color-ink);
   color: var(--color-paper);
   font-size: 20px;
@@ -1279,10 +1279,10 @@ html[data-covered] {
 .btn-quiet {
   background: none;
   color: var(--color-ink);
-  box-shadow: inset 0 0 0 2px var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
 }
 .btn-quiet:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
 }
 .icon-btn {
   display: grid;
@@ -1314,14 +1314,14 @@ html[data-covered] {
   width: 100%;
   min-height: 50px;
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: 6px;
   background: none;
-  box-shadow: inset 0 0 0 2px var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
   font-size: 18px;
 }
 .field:focus-visible {
   outline-offset: 0;
-  box-shadow: inset 0 0 0 2px var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
 }
 .switch {
   position: relative;
@@ -1342,8 +1342,8 @@ html[data-covered] {
   width: 48px;
   height: 28px;
   padding: 4px;
-  border-radius: 14px;
-  box-shadow: inset 0 0 0 2px var(--color-ink);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--color-ink);
   transition: background-color 140ms;
 }
 .switch i::before {
@@ -1378,7 +1378,7 @@ html[data-covered] {
   gap: 6px;
   min-height: 44px;
   padding-inline: 10px 16px;
-  border-radius: 12px;
+  border-radius: 6px;
   background: rgb(15 16 18 / 0.09);
   font-size: 18px;
   font-weight: 700;
@@ -1395,7 +1395,7 @@ html[data-covered] {
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding: 4px;
-  border-radius: 14px;
+  border-radius: 8px;
   background: rgb(15 16 18 / 0.09);
 }
 .views::before {
@@ -1404,7 +1404,7 @@ html[data-covered] {
   inset-block: 4px;
   inset-inline-start: 4px;
   width: calc(50% - 4px);
-  border-radius: 11px;
+  border-radius: 6px;
   background: var(--color-ink);
   transition: transform 320ms var(--ease);
 }
@@ -1422,7 +1422,7 @@ html[data-covered] {
   gap: 8px;
   min-height: 44px;
   padding-inline: 16px 18px;
-  border-radius: 11px;
+  border-radius: 6px;
   font-weight: 700;
   transition: color 200ms;
 }
@@ -1444,7 +1444,7 @@ html[data-covered] {
   gap: 8px;
   height: var(--nav);
   padding-inline: var(--gutter) calc(var(--gutter) - 8px);
-  border-bottom: 2px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
   background: var(--color-paper);
 }
 .nav-name {
@@ -1509,7 +1509,7 @@ html[data-covered] {
   min-width: 22px;
   height: 22px;
   padding: 2px 5px 0;
-  border-radius: 11px;
+  border-radius: 6px;
   background: var(--color-line);
   font-size: 15px;
   font-weight: 900;
@@ -1648,7 +1648,7 @@ html[data-covered] {
   height: 100%;
   min-height: 50px;
   padding: 8px 14px 6px;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--g);
   font-size: 18px;
   font-weight: 700;
@@ -1680,7 +1680,7 @@ html[data-covered] {
 @media (min-width: 700px) {
   .menu-in {
     padding-block: 16px 36px;
-    border-radius: 0 0 26px 26px;
+    border-radius: 0 0 8px 8px;
   }
   .menu ul {
     grid-template-columns: repeat(4, 1fr);
@@ -1718,7 +1718,7 @@ html[data-covered] {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 18px 22px calc(26px + env(safe-area-inset-bottom));
-  border-radius: 22px 22px 0 0;
+  border-radius: 8px 8px 0 0;
   background: var(--color-paper);
 }
 .sheet:popover-open {
@@ -1765,7 +1765,7 @@ html[data-covered] {
   align-items: center;
   gap: 16px;
   padding: 10px 4px 10px 10px;
-  border-radius: 16px;
+  border-radius: 8px;
   background: var(--g);
 }
 .item:dir(rtl) {
@@ -1850,7 +1850,7 @@ html[data-covered] {
   align-items: flex-start;
   gap: 12px;
   padding: 14px 4px 14px 14px;
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--color-found);
 }
 .spot-on:dir(rtl) {
@@ -1909,7 +1909,7 @@ html[data-covered] {
   background: none;
   font-size: clamp(30px, 7vw, 112px);
   font-weight: 900;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.005em;
   outline: none;
   box-shadow: none;
   caret-color: currentColor;
@@ -1939,7 +1939,7 @@ html[data-covered] {
 .find-shelves a {
   display: block;
   padding: 11px 18px 8px;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--g);
   font-size: 20px;
   font-weight: 700;
@@ -1973,7 +1973,7 @@ main > .ask:first-child {
 }
 .ask-front {
   display: block;
-  font: 900 calc(var(--cs) * var(--cu)) / 0.88 var(--font-sans);
+  font: 900 calc(var(--cs) * var(--cu)) / 1 var(--font-sans);
   overflow-wrap: anywhere;
 }
 .ask-front:lang(ar) {
@@ -2002,7 +2002,7 @@ main > .ask:first-child {
 .ask input {
   width: 100%;
   height: 64px;
-  border-bottom: 3px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
   background: none;
   font-size: clamp(30px, 3.2vw, 48px);
   font-weight: 900;
@@ -2109,7 +2109,7 @@ main > .ask:first-child {
   font-size: clamp(25px, 5.4vw, 84px);
   font-weight: 900;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.005em;
 }
 .foot-reach svg {
   flex: none;
@@ -2180,4 +2180,17 @@ html.first {
     transition-duration: 1ms !important;
     transition-delay: 0s !important;
   }
+}
+
+/*
+ * These are cut off at their last line, so each line needs room for what hangs
+ * below it. Amiri hangs a long way.
+ */
+#site .plate-t {
+  line-height: 1.14;
+}
+#site .plate-t:lang(ar),
+#site .plate-a:lang(ar),
+html[data-view="list"] #site .books .plate-t:lang(ar) {
+  line-height: 1.6;
 }

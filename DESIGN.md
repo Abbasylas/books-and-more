@@ -13,9 +13,9 @@ Every book brings its own colour. One book at a time fills the screen with it, a
 
 There is no brand accent. The gold of the logo appears once, in the logo itself.
 
-**Grounds.** `scripts/colour.mjs` reads each cover, finds the hue it is remembered by, and makes a flat ground at a set lightness and strength for that hue. So 771 colours look like one set, and black type is at least 8:1 on all of them. A black and white cover takes the colour of its category.
+**Grounds.** Fifteen soft pastels, one for each category, listed in `scripts/build-catalogue.mjs`. A book stands on its category's colour, and a theme borrows one of the same fifteen. Black type is at least 9:1 on all of them.
 
-**Type.** Zain, in Black, Bold and Regular. It has a Latin and an Arabic drawn together, so titles have the same weight in both. Nothing else is loaded.
+**Type.** EB Garamond for English and Amiri for Arabic, both book faces. Headings are set in a medium weight. Nothing else is loaded.
 
 **Titles that fill the screen.** At build time each title is broken into lines, and each line gets the size that makes it exactly as wide as the others. The browser only multiplies: by the width of the space, or by its height if that runs out first. Arabic is measured with its own letterforms, so it fills the space as English does.
 
@@ -31,7 +31,7 @@ The bar stays at the top: Back, home, categories, Arabic books, how to order, se
 
 ## A shelf
 
-A book stands in front of its colour, on a black board that runs across the whole page. Under the board a white label with a border in the same colour says the title and the author. The colour tells you where one book ends, the label tells you what it is.
+A book is a single card in its category's colour: the cover, then the title and the author.
 
 **The list** is the same books as wide cards in their colours. The cover stands taller than its card, and there is room for what the book is about.
 
