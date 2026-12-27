@@ -19,6 +19,9 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
       <body>
         <script dangerouslySetInnerHTML={{ __html: viewScript }} />
         <div id="site">
+          <p role="note" style={{ margin: 0, padding: "10px 16px", background: "#1b1b1b", color: "#fff", font: "500 14px/1.45 system-ui, sans-serif", textAlign: "center" }}>
+            {dict(locale).concept}
+          </p>
           <NavBar locale={locale} name={NAME} />
           {children}
           <Footer locale={locale} />

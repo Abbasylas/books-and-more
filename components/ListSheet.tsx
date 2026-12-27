@@ -104,6 +104,9 @@ export function ListSheet({ locale, number, dm }: { locale: Locale; number: stri
               {books && `${d.detailsUse} `}
               {d.confirms}
             </p>
+            <p role="note" className="mb-3 font-bold">
+              {d.concept}
+            </p>
             <div className="grid gap-2.5">
               <a className="btn" href={whatsappLink(number, message)} target="_blank" rel="noopener" onClick={ready} data-send="whatsapp">
                 <WhatsApp />
