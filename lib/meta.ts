@@ -4,7 +4,8 @@ import { dict, href } from "./i18n";
 import { NAME, SITE_URL } from "./shop";
 import type { Locale } from "./types";
 
-function page(locale: Locale, path: string, title: string, description: string, image: string): Metadata {
+function page(locale: Locale, path: string, name: string, description: string, image: string): Metadata {
+  const title = `${name}${dict(locale).conceptTag}`;
   const url = href(locale, path);
   return {
     title,
@@ -15,7 +16,7 @@ function page(locale: Locale, path: string, title: string, description: string, 
   };
 }
 
-export const baseMeta: Metadata = { metadataBase: new URL(SITE_URL), applicationName: NAME };
+export const baseMeta: Metadata = { metadataBase: new URL(SITE_URL), applicationName: NAME, robots: { index: false, follow: false } };
 
 export const homeMeta = (l: Locale) => page(l, "/", dict(l).metaTitle, dict(l).metaDescription, "/og/home.jpg");
 export const orderMeta = (l: Locale) => page(l, "/how-to-order", `${dict(l).orderTitle}${dict(l).comma}${NAME}`, dict(l).orderSteps.slice(0, 2).join(" "), "/og/home.jpg");

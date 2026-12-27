@@ -1467,7 +1467,7 @@ html[data-covered] {
 }
 .nav > .skip {
   position: absolute;
-  top: -80px;
+  top: -240px;
   inset-inline-start: var(--gutter);
   z-index: 1;
   display: flex;
